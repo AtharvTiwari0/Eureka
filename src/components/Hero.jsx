@@ -1,7 +1,34 @@
-import React from 'react';
-import { ChevronDown, Award, GraduationCap, MapPin, Star } from 'lucide-react';
+import React, { useState, useRef } from 'react';
+import { ChevronDown, MapPin, Star, Play, Pause, Volume2, VolumeX } from 'lucide-react';
 
 export default function Hero({ onBookCallClick }) {
+  const videoRef = useRef(null);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const [isMuted, setIsMuted] = useState(true);
+
+  const togglePlay = () => {
+    const vid = videoRef.current;
+    if (!vid) return;
+    if (vid.paused) {
+      vid.play().catch(() => {});
+      setIsPlaying(true);
+    } else {
+      vid.pause();
+      setIsPlaying(false);
+    }
+  };
+
+  const toggleMute = (e) => {
+    e.stopPropagation();
+    const vid = videoRef.current;
+    if (!vid) return;
+    vid.muted = !vid.muted;
+    setIsMuted(vid.muted);
+    if (vid.paused) {
+      vid.play().catch(() => {});
+      setIsPlaying(true);
+    }
+  };
 
   return (
     <section
@@ -96,7 +123,7 @@ export default function Hero({ onBookCallClick }) {
           position: 'relative',
           zIndex: 10,
           paddingTop: '3.5rem',
-          paddingBottom: '5rem',
+          paddingBottom: '5.25rem',
           paddingLeft: '1.25rem',
           paddingRight: '1.25rem',
           maxWidth: '72rem',
@@ -105,167 +132,304 @@ export default function Hero({ onBookCallClick }) {
           boxSizing: 'border-box',
         }}
       >
-        {/* Location pill */}
-        <div
-          className="animate-fade-rise hero-location-pill"
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '0.4rem',
-            padding: '0.38rem 1rem',
-            borderRadius: '9999px',
-            border: '1px solid rgba(255,255,255,0.25)',
-            background: 'rgba(255,255,255,0.1)',
-            backdropFilter: 'blur(8px)',
-            color: 'rgba(255,255,255,0.85)',
-            fontSize: '0.78rem',
-            fontWeight: 600,
-            letterSpacing: '0.05em',
-            textTransform: 'uppercase',
-            marginBottom: '1.6rem',
-            maxWidth: '100%',
-            whiteSpace: 'nowrap',
-            overflow: 'hidden',
-            textOverflow: 'ellipsis',
-          }}
-        >
-          <MapPin size={12} color="rgba(255,255,255,0.85)" style={{ flexShrink: 0 }} />
-          <span className="pill-full">Orai, Uttar Pradesh — CBSE Science Coaching</span>
-          <span className="pill-short">Orai, UP • CBSE Coaching</span>
-        </div>
-
-        {/* Main Heading */}
-        <h1
-          className="animate-fade-rise hero-heading-responsive"
-          style={{
-            fontSize: 'clamp(2.4rem, 6vw, 5.8rem)',
-            fontFamily: "'Instrument Serif', Georgia, serif",
-            fontWeight: 400,
-            lineHeight: 1.05,
-            letterSpacing: '-1.5px',
-            color: '#FFFFFF',
-            margin: '0 0 1.6rem 0',
-            maxWidth: '16ch',
-            textShadow: '0 2px 20px rgba(0,0,0,0.2)',
-          }}
-        >
-          Specialized<br />
-          CBSE Science<br />
-          <span style={{ color: 'rgba(186,225,255,0.7)', fontStyle: 'italic' }}>
-            & Foundation Coaching
-          </span>
-        </h1>
-
-        {/* Accent divider */}
-        <div style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '0.75rem',
-          marginBottom: '1.6rem',
-        }}>
-          <div style={{ width: '36px', height: '2px', background: 'rgba(255,255,255,0.5)', borderRadius: '2px' }} />
-          <Star size={10} color="rgba(255,255,255,0.5)" fill="rgba(255,255,255,0.5)" />
-          <div style={{ width: '12px', height: '2px', background: 'rgba(255,255,255,0.3)', borderRadius: '2px' }} />
-        </div>
-
-        {/* Subtitle */}
-        <p
-          className="animate-fade-rise-delay"
-          style={{
-            fontSize: 'clamp(1rem, 1.3vw, 1.12rem)',
-            fontFamily: "'Inter', sans-serif",
-            color: 'rgba(220,240,255,0.8)',
-            maxWidth: '40rem',
-            lineHeight: 1.8,
-            fontWeight: 400,
-            margin: '0 0 2.5rem 0',
-          }}
-        >
-          Concept-based coaching by{' '}
-          <strong style={{ color: '#FFFFFF', fontWeight: 700 }}>
-            Abhishek Vishwakarma
-          </strong>
-          {' '}— 5 years of dedicated Science teaching. CBSE Board preparation for Classes 9th & 10th and all-subjects foundation for Classes 6th to 8th.
-        </p>
-
-        {/* Credential pills */}
-        <div
-          className="animate-fade-rise-delay"
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: '0.55rem',
-            marginBottom: '3.5rem',
-          }}
-        >
-          {[
-            { label: 'M.A. Psychology', color: 'rgba(100,181,246,0.2)', border: 'rgba(100,181,246,0.35)' },
-            { label: 'B.Sc. Electronics — DU', color: 'rgba(129,212,250,0.15)', border: 'rgba(129,212,250,0.3)' },
-            { label: 'B.Ed. & M.Ed.', color: 'rgba(77,208,225,0.15)', border: 'rgba(77,208,225,0.3)' },
-            { label: 'TET Qualified', color: 'rgba(178,235,242,0.12)', border: 'rgba(178,235,242,0.25)' },
-            { label: 'CBSE Board Examiner', color: 'rgba(224,247,250,0.1)', border: 'rgba(224,247,250,0.22)' },
-          ].map((pill, i) => (
+        <div className="hero-two-col">
+          {/* Left Column: Existing Hero Copy & Stats */}
+          <div className="hero-left-col" style={{ minWidth: 0 }}>
+            {/* Location pill */}
             <div
-              key={i}
+              className="animate-fade-rise hero-location-pill"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '0.4rem',
-                padding: '0.38rem 0.85rem',
+                padding: '0.38rem 1rem',
                 borderRadius: '9999px',
-                border: `1px solid ${pill.border}`,
-                background: pill.color,
-                backdropFilter: 'blur(4px)',
-                color: 'rgba(220,240,255,0.85)',
+                border: '1px solid rgba(255,255,255,0.25)',
+                background: 'rgba(255,255,255,0.1)',
+                backdropFilter: 'blur(8px)',
+                color: 'rgba(255,255,255,0.85)',
                 fontSize: '0.78rem',
-                fontWeight: 500,
+                fontWeight: 600,
+                letterSpacing: '0.05em',
+                textTransform: 'uppercase',
+                marginBottom: '1.6rem',
+                maxWidth: '100%',
+                whiteSpace: 'nowrap',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
               }}
             >
-              {pill.label}
+              <MapPin size={12} color="rgba(255,255,255,0.85)" style={{ flexShrink: 0 }} />
+              <span className="pill-full">Orai, Uttar Pradesh — CBSE Science Coaching</span>
+              <span className="pill-short">Orai, UP • CBSE Coaching</span>
             </div>
-          ))}
-        </div>
 
-        {/* Stats row */}
-        <div
-          className="animate-fade-rise-delay-2 hero-stats-row"
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: '2rem',
-            paddingTop: '1.8rem',
-            borderTop: '1px solid rgba(255,255,255,0.12)',
-          }}
-        >
-          {[
-            { num: '5+', label: 'Years Teaching' },
-            { num: '3', label: 'Batch Programs' },
-            { num: '₹600', label: 'Monthly Fee' },
-            { num: '15', label: 'Max Batch Size' },
-          ].map((stat, i) => (
-            <div key={i}>
-              <div style={{
-                fontSize: 'clamp(1.6rem, 3vw, 2.2rem)',
-                fontWeight: 800,
+            {/* Main Heading */}
+            <h1
+              className="animate-fade-rise hero-heading-responsive"
+              style={{
+                fontSize: 'clamp(2.4rem, 4.9vw, 5.1rem)',
+                fontFamily: "'Instrument Serif', Georgia, serif",
+                fontWeight: 400,
+                lineHeight: 1.05,
+                letterSpacing: '-1.5px',
                 color: '#FFFFFF',
-                lineHeight: 1,
+                margin: '0 0 1.6rem 0',
+                maxWidth: '16ch',
+                textShadow: '0 2px 20px rgba(0,0,0,0.2)',
+              }}
+            >
+              Specialized<br />
+              CBSE Science<br />
+              <span style={{ color: 'rgba(186,225,255,0.7)', fontStyle: 'italic' }}>
+                & Foundation Coaching
+              </span>
+            </h1>
+
+            {/* Accent divider */}
+            <div style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '0.75rem',
+              marginBottom: '1.6rem',
+            }}>
+              <div style={{ width: '36px', height: '2px', background: 'rgba(255,255,255,0.5)', borderRadius: '2px' }} />
+              <Star size={10} color="rgba(255,255,255,0.5)" fill="rgba(255,255,255,0.5)" />
+              <div style={{ width: '12px', height: '2px', background: 'rgba(255,255,255,0.3)', borderRadius: '2px' }} />
+            </div>
+
+            {/* Subtitle */}
+            <p
+              className="animate-fade-rise-delay"
+              style={{
+                fontSize: 'clamp(1rem, 1.3vw, 1.12rem)',
                 fontFamily: "'Inter', sans-serif",
-                letterSpacing: '-1px',
-              }}>
-                {stat.num}
-              </div>
-              <div style={{
-                fontSize: '0.75rem',
-                color: 'rgba(186,225,255,0.6)',
-                marginTop: '0.3rem',
-                fontWeight: 500,
-                letterSpacing: '0.04em',
-                textTransform: 'uppercase',
-              }}>
-                {stat.label}
+                color: 'rgba(220,240,255,0.8)',
+                maxWidth: '40rem',
+                lineHeight: 1.8,
+                fontWeight: 400,
+                margin: '0 0 2.5rem 0',
+              }}
+            >
+              Concept-based coaching by{' '}
+              <strong style={{ color: '#FFFFFF', fontWeight: 700 }}>
+                Abhishek Vishwakarma
+              </strong>
+              {' '}— 5 years of dedicated Science teaching. CBSE Board preparation for Classes 9th & 10th and all-subjects foundation for Classes 6th to 8th.
+            </p>
+
+            {/* Credential pills */}
+            <div
+              className="animate-fade-rise-delay hero-pills-row"
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                gap: '0.55rem',
+                marginBottom: '3.2rem',
+              }}
+            >
+              {[
+                { label: 'M.A. Psychology', color: 'rgba(100,181,246,0.2)', border: 'rgba(100,181,246,0.35)' },
+                { label: 'B.Sc. Electronics — DU', color: 'rgba(129,212,250,0.15)', border: 'rgba(129,212,250,0.3)' },
+                { label: 'B.Ed. & M.Ed.', color: 'rgba(77,208,225,0.15)', border: 'rgba(77,208,225,0.3)' },
+                { label: 'TET Qualified', color: 'rgba(178,235,242,0.12)', border: 'rgba(178,235,242,0.25)' },
+                { label: 'CBSE Board Examiner', color: 'rgba(224,247,250,0.1)', border: 'rgba(224,247,250,0.22)' },
+              ].map((pill, i) => (
+                <div
+                  key={i}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.4rem',
+                    padding: '0.38rem 0.85rem',
+                    borderRadius: '9999px',
+                    border: `1px solid ${pill.border}`,
+                    background: pill.color,
+                    backdropFilter: 'blur(4px)',
+                    color: 'rgba(220,240,255,0.85)',
+                    fontSize: '0.78rem',
+                    fontWeight: 500,
+                  }}
+                >
+                  {pill.label}
+                </div>
+              ))}
+            </div>
+
+            {/* Stats row */}
+            <div
+              className="animate-fade-rise-delay-2 hero-stats-row"
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                gap: '2rem',
+                paddingTop: '1.8rem',
+                borderTop: '1px solid rgba(255,255,255,0.12)',
+              }}
+            >
+              {[
+                { num: '5+', label: 'Years Teaching' },
+                { num: '3', label: 'Batch Programs' },
+                { num: '₹600', label: 'Monthly Fee' },
+                { num: '15', label: 'Max Batch Size' },
+              ].map((stat, i) => (
+                <div key={i}>
+                  <div style={{
+                    fontSize: 'clamp(1.6rem, 3vw, 2.2rem)',
+                    fontWeight: 800,
+                    color: '#FFFFFF',
+                    lineHeight: 1,
+                    fontFamily: "'Inter', sans-serif",
+                    letterSpacing: '-1px',
+                  }}>
+                    {stat.num}
+                  </div>
+                  <div style={{
+                    fontSize: '0.75rem',
+                    color: 'rgba(186,225,255,0.6)',
+                    marginTop: '0.3rem',
+                    fontWeight: 500,
+                    letterSpacing: '0.04em',
+                    textTransform: 'uppercase',
+                  }}>
+                    {stat.label}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Right Column: Glass-Framed 9:16 Vertical Video Showcase */}
+          <div className="animate-fade-rise-delay hero-video-col">
+            <div
+              style={{
+                background: 'rgba(255,255,255,0.12)',
+                border: '1px solid rgba(255,255,255,0.28)',
+                borderRadius: '26px',
+                padding: '0.55rem',
+                backdropFilter: 'blur(12px)',
+                WebkitBackdropFilter: 'blur(12px)',
+                boxShadow: '0 24px 60px rgba(0,0,0,0.28)',
+              }}
+            >
+              <div
+                style={{
+                  position: 'relative',
+                  borderRadius: '20px',
+                  overflow: 'hidden',
+                  aspectRatio: '9 / 16',
+                  background: '#0F172A',
+                }}
+              >
+                <video
+                  ref={videoRef}
+                  src="/assets/eureka-promo.mp4"
+                  autoPlay
+                  loop
+                  muted={isMuted}
+                  playsInline
+                  preload="metadata"
+                  onClick={togglePlay}
+                  aria-label="Eureka Science Classes video preview"
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'cover',
+                    display: 'block',
+                    cursor: 'pointer',
+                  }}
+                />
+
+                {/* Subtle bottom gradient for control legibility */}
+                <div
+                  style={{
+                    position: 'absolute',
+                    inset: 0,
+                    background: 'linear-gradient(to top, rgba(0,0,0,0.55) 0%, transparent 35%)',
+                    pointerEvents: 'none',
+                  }}
+                />
+
+                {/* Top pill badge */}
+                <div
+                  style={{
+                    position: 'absolute',
+                    top: '0.75rem',
+                    left: '0.75rem',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.35rem',
+                    padding: '0.3rem 0.7rem',
+                    borderRadius: '9999px',
+                    background: 'rgba(0,0,0,0.45)',
+                    backdropFilter: 'blur(8px)',
+                    WebkitBackdropFilter: 'blur(8px)',
+                    border: '1px solid rgba(255,255,255,0.22)',
+                    color: '#FFFFFF',
+                    fontSize: '0.7rem',
+                    fontWeight: 600,
+                    letterSpacing: '0.04em',
+                    textTransform: 'uppercase',
+                    pointerEvents: 'none',
+                  }}
+                >
+                  <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#38BDF8' }} />
+                  Inside Eureka
+                </div>
+
+                {/* Bottom Interactive Controls */}
+                <div
+                  style={{
+                    position: 'absolute',
+                    bottom: '0.75rem',
+                    left: '0.75rem',
+                    right: '0.75rem',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: '0.5rem',
+                  }}
+                >
+                  <button
+                    type="button"
+                    onClick={togglePlay}
+                    title={isPlaying ? 'Pause video' : 'Play video'}
+                    aria-label={isPlaying ? 'Pause video' : 'Play video'}
+                    style={videoControlBtnStyle}
+                  >
+                    {isPlaying ? <Pause size={14} color="#FFFFFF" /> : <Play size={14} color="#FFFFFF" />}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={toggleMute}
+                    title={isMuted ? 'Unmute video' : 'Mute video'}
+                    aria-label={isMuted ? 'Unmute video' : 'Mute video'}
+                    style={{
+                      ...videoControlBtnStyle,
+                      width: 'auto',
+                      padding: '0 0.75rem',
+                      gap: '0.35rem',
+                      fontSize: '0.72rem',
+                      fontWeight: 600,
+                    }}
+                  >
+                    {isMuted ? (
+                      <>
+                        <VolumeX size={14} color="#FFFFFF" />
+                        <span>Tap for Sound</span>
+                      </>
+                    ) : (
+                      <>
+                        <Volume2 size={14} color="#FFFFFF" />
+                        <span>Sound On</span>
+                      </>
+                    )}
+                  </button>
+                </div>
               </div>
             </div>
-          ))}
+          </div>
         </div>
       </div>
 
@@ -296,6 +460,27 @@ export default function Hero({ onBookCallClick }) {
       </div>
 
       <style>{`
+        .hero-two-col {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) 295px;
+          gap: 3rem;
+          align-items: center;
+        }
+        .hero-video-col {
+          width: 295px;
+          justify-self: end;
+        }
+        @media (max-width: 900px) {
+          .hero-two-col {
+            grid-template-columns: 1fr;
+            gap: 2.25rem;
+          }
+          .hero-video-col {
+            width: 100%;
+            max-width: 275px;
+            justify-self: center;
+          }
+        }
         @keyframes bounceDown {
           0%, 100% { transform: translateY(0); }
           50% { transform: translateY(5px); }
@@ -349,3 +534,19 @@ export default function Hero({ onBookCallClick }) {
     </section>
   );
 }
+
+const videoControlBtnStyle = {
+  height: '32px',
+  width: '32px',
+  borderRadius: '9999px',
+  border: '1px solid rgba(255,255,255,0.28)',
+  background: 'rgba(0,0,0,0.52)',
+  backdropFilter: 'blur(8px)',
+  WebkitBackdropFilter: 'blur(8px)',
+  color: '#FFFFFF',
+  display: 'inline-flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  cursor: 'pointer',
+  padding: 0,
+};
