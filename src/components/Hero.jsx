@@ -440,23 +440,11 @@ export default function Hero({ onBookCallClick }) {
           if (el) el.scrollIntoView({ behavior: 'smooth' });
         }}
         className="animate-fade-rise-delay-2 scroll-indicator-btn"
-        style={{
-          position: 'absolute',
-          bottom: '1.8rem',
-          left: '50%',
-          transform: 'translateX(-50%)',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          gap: '0.3rem',
-          cursor: 'pointer',
-          zIndex: 10,
-        }}
       >
-        <span style={{ fontSize: '0.68rem', color: 'rgba(186,225,255,0.45)', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase' }}>
+        <span style={{ fontSize: '0.68rem', color: 'rgba(186,225,255,0.6)', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase' }}>
           Explore
         </span>
-        <ChevronDown size={16} color="rgba(186,225,255,0.45)" style={{ animation: 'bounceDown 1.5s ease-in-out infinite' }} />
+        <ChevronDown size={16} color="rgba(186,225,255,0.6)" style={{ animation: 'bounceDown 1.5s ease-in-out infinite' }} />
       </div>
 
       <style>{`
@@ -470,6 +458,20 @@ export default function Hero({ onBookCallClick }) {
           width: 295px;
           justify-self: end;
         }
+        .scroll-indicator-btn {
+          position: absolute;
+          bottom: 1.5rem;
+          left: 0;
+          right: 0;
+          margin: 0 auto;
+          width: fit-content;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 0.3rem;
+          cursor: pointer;
+          z-index: 10;
+        }
         @media (max-width: 900px) {
           .hero-two-col {
             grid-template-columns: 1fr;
@@ -479,6 +481,17 @@ export default function Hero({ onBookCallClick }) {
             width: 100%;
             max-width: 275px;
             justify-self: center;
+          }
+          .hero-content-responsive {
+            padding-bottom: 1.75rem !important;
+          }
+          .scroll-indicator-btn {
+            position: relative;
+            bottom: auto;
+            left: auto;
+            right: auto;
+            margin: 0 auto 1.75rem auto;
+            align-self: center;
           }
         }
         @keyframes bounceDown {
